@@ -1,0 +1,34 @@
+name: Sugestão de funcionalidade
+description: Uma capacidade nova ou uma melhoria
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: Que dificuldade você enfrenta hoje?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solução proposta
+      description: Como a funcionalidade resolveria isso?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto adicional
+      description: Ambiente, aparelho, caso de uso. Sem dados identificáveis de terceiros.
+    validations:
+      required: false

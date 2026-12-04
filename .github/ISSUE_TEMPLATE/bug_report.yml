@@ -1,0 +1,61 @@
+name: Relatório de erro
+description: Algo não está funcionando como o esperado
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir, verifique se o problema não está descrito em uma issue aberta.
+        Falhas de segurança devem ser reportadas em `cyberdgsecurity20@proton.me`, não aqui.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição
+      description: O que aconteceu, e o que você esperava que acontecesse?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Conecte o aparelho
+        2. Abra a aba ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Versão do DroidSentry
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Versão do Windows
+      placeholder: Windows 11 Pro 10.0.26300
+    validations:
+      required: true
+
+  - type: input
+    id: android
+    attributes:
+      label: Aparelho e versão do Android
+      placeholder: realme RMX3834, Android 14
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs relevantes
+      description: Cole a saída de `data/conexao.log` ou `data/acoes.log` quando pertinente.
+      render: shell
+    validations:
+      required: false

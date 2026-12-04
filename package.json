@@ -1,0 +1,100 @@
+{
+  "name": "droidsentry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DroidSentry - Android Security Analyzer (AV, Network Monitor, Hunt, Audit, DNS Blocking, Quarantine)",
+  "author": "DroidSentry Team",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3000",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3000",
+    "iocs": "node scripts/atualizar-iocs.mjs",
+    "test": "node --test",
+    "app": "electron .",
+    "dist": "electron-builder --win --x64",
+    "dist:portable": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.4",
+    "electron-updater": "^6.8.11",
+    "fflate": "0.8.3",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "main": "electron/main.mjs",
+  "build": {
+    "appId": "com.droidsentry.app",
+    "productName": "DroidSentry",
+    "copyright": "Copyright © 2026",
+    "directories": {
+      "output": "dist",
+      "buildResources": "electron"
+    },
+    "files": [
+      "app/**/*",
+      "lib/**/*",
+      "electron/**/*",
+      "data/**/*",
+      "node_modules/**/*",
+      "package.json",
+      "python/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "data",
+        "to": "data",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "python",
+        "to": "python",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "electron/icon.ico",
+    "portable": {
+      "artifactName": "DroidSentry-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DroidSentry",
+      "uninstallDisplayName": "DroidSentry",
+      "license": "electron/license.txt",
+      "include": "electron/installer.nsh"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "SEU_USUARIO",
+      "repo": "droidsentry"
+    }
+  }
+}

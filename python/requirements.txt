@@ -1,0 +1,2 @@
+androguard==4.1.4
+yara-x==1.25.0

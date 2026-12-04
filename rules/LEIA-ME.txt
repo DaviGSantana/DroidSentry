@@ -1,0 +1,1 @@
+Coloque aqui arquivos .yar / .yara. Rodam sobre dex, assets, res/raw e libs de cada APK analisado.

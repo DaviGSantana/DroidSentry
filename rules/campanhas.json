@@ -1,0 +1,66 @@
+[
+ {
+  "name": "Midnight Mimosa",
+  "source": "https://bitdefender.com/en-us/blog/labs/midnight-mimosa-malware",
+  "note": "Backdoor pré-instalado em aparelhos baratos (MediaTek), com proxy residencial e fraude de anúncios. Lista parcial.",
+  "packages": [
+   "com.android.system.lite",
+   "com.android.sys.prot",
+   "com.android.sys.gmsprot",
+   "com.android.sys.bcprot",
+   "com.android.sys.dts",
+   "com.android.weapps",
+   "com.android.weiapps",
+   "com.mobile.applock.en",
+   "com.mobile.applock.wt",
+   "com.mobile.applock.tg",
+   "com.mobile.applock.wg",
+   "com.mobile.applock.xk1",
+   "com.mb.applock.a02",
+   "com.mb.applock.ea",
+   "com.dmstudio.weather",
+   "com.go.weather.mot",
+   "com.cool.weather.yl",
+   "com.fb.w.weather",
+   "com.yun.wth.er",
+   "com.dl.guard.lock",
+   "appicon.diy.tools.prop",
+   "picturetranslate.extractor.text.lite",
+   "com.audify.editor.pro",
+   "com.audify.editor.wavrge",
+   "com.solide.filemanager.lte",
+   "com.message.recovery.prorestore",
+   "com.prorestore.qr",
+   "com.notemaster.record.mark",
+   "com.arabmusic.tap.aghani_tamerhosny",
+   "org.life.goal.tools",
+   "com.fe2bu1.wh",
+   "com.awht.zfip.zfyg"
+  ],
+  "domains": [
+   "api.weatherlive.world",
+   "oss.showtimetool.com",
+   "0aa0cf0637d66c0d.com",
+   "aa86a52a98162b7d.com",
+   "442fe7151fb1e9b5.com",
+   "v46wd6uramzkmeeo.in",
+   "cgb.jingongbuxiao.com",
+   "5.ahd187.com",
+   "zhuifengzhe.top",
+   "fyapi.freeflightbird.com"
+  ],
+  "ips": [
+   "39.96.8.180",
+   "120.78.215.151"
+  ],
+  "md5": [
+   "ee70ec99121f4d7c8b5a883e5ab3a858",
+   "542ab80429ec42e8643dc645f58b716c",
+   "145b806282d247441751bb4957b71606",
+   "92390cacdd20d2ee5405093669e7302c",
+   "e250e5966c119a9098f7818fc6c080e5",
+   "3b20edff1125e146aa3d5153708b58f4",
+   "a8847b68428fde206b6dff8001051f92"
+  ]
+ }
+]

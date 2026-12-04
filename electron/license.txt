@@ -1,0 +1,9 @@
+DroidSentry - Android Security Analyzer
+Copyright © 2026
+
+Este software é fornecido "como está", sem garantia de qualquer tipo.
+Uso autorizado apenas para análise de segurança em dispositivos próprios
+ou com autorização explícita do proprietário.
+
+Ao instalar, você concorda em usar esta ferramenta de forma responsável
+e em conformidade com as leis aplicáveis.
