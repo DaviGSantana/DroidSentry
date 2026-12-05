@@ -295,6 +295,9 @@ Estão documentadas de forma deliberada e fazem parte do escopo do produto:
 - **A auditoria não enxerga firmware** nem apps com privilégio de sistema.
 - **"Sem indícios fortes" não significa limpo.** Nenhum antivírus detecta tudo.
 - **O APK não é desempacotado nem ofuscado** nos casos de código nativo — a análise para em strings e YARA.
+- **A captura do PCAPdroid ainda não foi validada com o aplicativo instalado no aparelho** (porta 50000);
+  o restante da integração está implementado e documentado em [STATUS.md](STATUS.md).
+- **O instalador não é assinado com certificado de Code Signing**, então o Windows exibe o aviso do SmartScreen.
 
 ---
 
