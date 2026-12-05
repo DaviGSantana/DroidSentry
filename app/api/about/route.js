@@ -7,7 +7,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'package.json'),
 // Informações do programa para a tela "Sobre": versão, runtime e onde os dados ficam.
 export const dynamic = 'force-dynamic';
 export const GET = route(async () => ({
-  nome: pkg.productName ?? pkg.name,
+  nome: pkg.build?.productName ?? pkg.name,
   versao: pkg.version,
   node: process.version,
   plataforma: process.platform,

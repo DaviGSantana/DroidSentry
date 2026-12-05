@@ -12,7 +12,7 @@
     "iocs": "node scripts/atualizar-iocs.mjs",
     "test": "node --test",
     "app": "electron .",
-    "dist": "electron-builder --win --x64",
+    "dist": "electron-builder --win nsis portable --x64",
     "dist:portable": "electron-builder --win portable --x64"
   },
   "dependencies": {

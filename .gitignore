@@ -28,3 +28,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Testes de interface e capturas
+.playwright-mcp/
+*.png.tmp
