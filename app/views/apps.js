@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LEVEL } from '../charts';
 
 const Print = ({ app, signals }) => (
@@ -11,11 +11,18 @@ const Print = ({ app, signals }) => (
 export default function Apps({ data, onOpen }) {
   const [filter, setFilter] = useState('');
   const [only, setOnly] = useState('todos');
+  const search = useRef(null);
+  // Ctrl+K leva o foco para a busca
+  useEffect(() => {
+    const focus = () => search.current?.focus();
+    window.addEventListener('ds:focus-search', focus);
+    return () => window.removeEventListener('ds:focus-search', focus);
+  }, []);
   const shown = data.apps.filter((a) => a.pkg.toLowerCase().includes(filter.toLowerCase())
     && (only === 'todos' || (only === 'suspeitos' ? a.level !== 'baixo' : a.findings.some((f) => /Publicidade|Anúncio/.test(f.kind)))));
   return <section className="panel">
     <div className="actions">
-      <input className="grow" placeholder="Filtrar por pacote" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filtrar por pacote" />
+      <input ref={search} className="grow" placeholder="Filtrar por pacote" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filtrar por pacote" />
       {[['todos', 'Todos'], ['suspeitos', 'Suspeitos'], ['anuncios', 'Com publicidade']].map(([id, label]) => <button key={id} aria-pressed={only === id} onClick={() => setOnly(id)}>{label}</button>)}
     </div>
     <p className="legend">{data.signals.map((s) => <span key={s.id}><b>{s.short}</b> {s.label}</span>)}</p>

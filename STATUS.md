@@ -135,6 +135,35 @@ Estado `device` constante em 60/60 amostras nos dois cenários. Sem flaps, sem "
 
 ---
 
+## Fase 6 — Experiência e entrega (1.1.0) — ✅ Completa
+
+### Interface
+- [x] Tema claro/escuro com alternância (claro, escuro, automático conforme o sistema), aplicado antes da
+      primeira pintura (`app/layout.js`) e memorizado em `localStorage`
+- [x] Tokens de cor convertidos para variáveis CSS (`app/globals.css`), incluindo gráficos (Recharts)
+- [x] Ícones em todas as seções da barra lateral e contadores de pendências
+- [x] Diálogo "Sobre": versão, atalhos, regras de uso autorizado e caminho dos dados
+- [x] Atalhos de teclado: `Alt`+`1`…`9` (seções) e `Ctrl`+`K` (busca de aplicativos)
+- [x] Restauração da última tela usada ao abrir o programa
+- [x] Nova aba **Relatórios** com exportação em HTML, JSON, CSV de achados e CSV da linha do tempo
+- [x] API `/api/about` com versão, runtime e caminho dos dados graváveis
+
+### Empacotamento
+- [x] Dados graváveis separados dos recursos do aplicativo (`lib/paths.js` + `DROIDSENTRY_DATA`)
+- [x] `data/` removido do pacote (150 MB a menos por build) e `extraResources` desativado
+- [x] `asar: false` — necessário para o servidor Next.js de produção e o `utilityProcess.fork`
+- [x] `electron-builder` 26.18.0 com esquema de configuração plano
+- [x] `electron/installer.nsh` reescrito com as macros suportadas (a `Function .onInit` quebrava o build)
+- [x] Repositório do auto-updater corrigido para `DaviGSantana/DroidSentry`
+
+### Validação automática
+- [x] 21/21 testes passando
+- [x] `npm run build` passa
+- [x] `npx electron . --selftest` → exit code 0
+- [x] Instalador NSIS e versão portátil gerados e instalados; selftest do binário instalado → exit code 0
+
+---
+
 ## Resumo Geral
 
 | Fase | Status | Testes | Build | Electron |
@@ -145,6 +174,7 @@ Estado `device` constante em 60/60 amostras nos dois cenários. Sem flaps, sem "
 | 3 — Auditoria CIS/OWASP | ✅ Completa | ✅ | ✅ | ✅ |
 | 4 — DNS + Quarentena | ✅ Completa | ✅ | ✅ | ✅ |
 | 5 — Hardening & Entrega | ✅ Completa | ✅ | ✅ | ✅ |
+| 6 — Experiência e entrega | ✅ Completa | ✅ | ✅ | ✅ |
 
 ### Pendências conhecidas
 

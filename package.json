@@ -1,6 +1,6 @@
 {
   "name": "droidsentry",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "DroidSentry - Android Security Analyzer (AV, Network Monitor, Hunt, Audit, DNS Blocking, Quarantine)",
@@ -38,30 +38,18 @@
       "output": "dist",
       "buildResources": "electron"
     },
+    "asar": false,
     "files": [
+      ".next/**/*",
       "app/**/*",
       "lib/**/*",
       "electron/**/*",
-      "data/**/*",
+      "iocs/**/*",
+      "rules/**/*",
+      "tools/**/*",
       "node_modules/**/*",
       "package.json",
       "python/**/*"
-    ],
-    "extraResources": [
-      {
-        "from": "data",
-        "to": "data",
-        "filter": [
-          "**/*"
-        ]
-      },
-      {
-        "from": "python",
-        "to": "python",
-        "filter": [
-          "**/*"
-        ]
-      }
     ],
     "target": [
       {
@@ -93,8 +81,8 @@
     },
     "publish": {
       "provider": "github",
-      "owner": "SEU_USUARIO",
-      "repo": "droidsentry"
+      "owner": "DaviGSantana",
+      "repo": "DroidSentry"
     }
   }
 }

@@ -70,6 +70,8 @@ e desinstalação com quarentena cifrada).
 - **Monitorar → Conexão USB**: rastreamento contínuo do ADB com **detecção de flapping** (3+ transições de
   estado em 10 s), período de carência de 5 s e confirmação de presença USB via WMI do Windows.
   Diferencia queda física, falha de consulta e simples reautorização.
+- **Monitorar → Relatórios**: exporta a verificação em **HTML** (documento independente, pronto para virar PDF
+  pelo navegador), JSON com os dados brutos, CSV dos achados e CSV da linha do tempo.
 
 ### 🔬 Investigação
 
@@ -204,6 +206,15 @@ Na interface, o fluxo habitual é:
 3. **Investigar → Caçada ao vivo** durante o uso do aparelho para correlacionar tráfego.
 4. **Proteger → Auditoria** para o relatório de conformidade.
 5. **Proteger → Bloqueio** para aplicar as contramedidas.
+6. **Monitorar → Relatórios** para exportar o resultado (HTML, JSON ou CSV).
+
+### Interface
+
+- **Tema claro/escuro**: o botão no rodapé da barra lateral alterna entre claro, escuro e automático
+  (segue o sistema). A escolha fica memorizada.
+- **Atalhos de teclado**: `Alt`+`1`…`9` vai direto para uma seção, `Ctrl`+`K` foca a busca de aplicativos e
+  `Esc` fecha o painel de detalhes. O botão **Sobre** mostra a lista completa.
+- A última tela usada é restaurada ao abrir o programa.
 
 ### Chaves de API
 

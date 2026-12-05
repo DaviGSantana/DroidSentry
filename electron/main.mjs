@@ -1,5 +1,6 @@
 import { app, BrowserWindow, Menu, dialog, shell, utilityProcess } from 'electron';
 import path from 'node:path';
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import pkg from 'electron-updater';
 import log from 'electron-log';
@@ -45,7 +46,12 @@ autoUpdater.on('update-downloaded', (info) => {
 
 function startServer() {
   return new Promise((resolve, reject) => {
-    server = utilityProcess.fork(path.join(here, 'server.mjs'), [], { serviceName: 'DroidSentry' });
+    // Os dados graváveis (quarentena, histórico, logs) ficam na pasta do usuário,
+    // nunca na pasta de instalação (que pode ser somente-leitura).
+    const dataDir = path.join(app.getPath('userData'), 'data');
+    fs.mkdirSync(dataDir, { recursive: true });
+    const env = { ...process.env, DROIDSENTRY_DATA: dataDir };
+    server = utilityProcess.fork(path.join(here, 'server.mjs'), [], { serviceName: 'DroidSentry', env });
     const timer = setTimeout(() => reject(new Error('A interface não respondeu a tempo')), 60000);
     server.on('message', (m) => { clearTimeout(timer); if (m.port) resolve(`http://127.0.0.1:${m.port}`); else reject(new Error(m.error)); });
     server.on('exit', (code) => {

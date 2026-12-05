@@ -10,6 +10,29 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 ### Adicionado
 - Fluxo de release no GitHub Actions: CI de testes + build e publicação de artefatos.
 
+## [1.1.0] — 2026-12-05
+
+### Adicionado
+- **Tema claro/escuro**: alternância no rodapé da barra lateral (claro, escuro ou automático conforme o sistema),
+  aplicada antes da primeira pintura da tela e memorizada entre sessões.
+- **Nova aba "Relatórios"**: exporta a verificação em HTML (documento independente, pronto para virar PDF),
+  JSON (dados brutos), CSV dos achados e CSV da linha do tempo.
+- **Diálogo "Sobre"**: versão do programa, atalhos de teclado e reforço das regras de uso autorizado e privacidade.
+- **Atalhos de teclado**: `Alt`+`1`…`9` troca de seção e `Ctrl`+`K` foca a busca de aplicativos.
+- Ícones nas seções da barra lateral e indicação de contagem nos itens com pendências.
+- API `/api/about` com versão, runtime e caminho dos dados graváveis.
+
+### Corrigido
+- Empacotamento não inclui mais os 150 MB de dados do usuário (`data/`): os dados graváveis passaram a ficar
+  em `%APPDATA%\DroidSentry\data`, mesmo em installadores e versões portáteis.
+- A interface deixa de ser empacotada em ASAR, o que resolvia a falha de inicialização do servidor Next.js
+  dentro do aplicativo instalado.
+- `electron-builder` atualizado para 26.18.0 e configurado no formato de esquema plano (`target`, `icon`,
+  `portable`, `nsis`, `publish` no nível raiz).
+- `electron/installer.nsh` reescrito usando apenas as macros suportadas (`customInit`, `customInstall`,
+  `customUnInstall`); a macro `Function .onInit` quebrava a compilação do instalador.
+- Repositório do auto-updater corrigido para `DaviGSantana/DroidSentry` (a verificação falhava com 404).
+
 ## [1.0.0] — 2026-12-04
 
 ### Adicionado
@@ -56,5 +79,6 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - README profissional com arquitetura, fluxos de trabalho e instruções de instalação.
 - `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` e `CHANGELOG.md`.
 
-[Não publicado]: https://github.com/DaviGSantana/DroidSentry/compare/v1.0.0...HEAD
+[Não publicado]: https://github.com/DaviGSantana/DroidSentry/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/DaviGSantana/DroidSentry/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/DaviGSantana/DroidSentry/releases/tag/v1.0.0

@@ -15,7 +15,7 @@ export const Badge = ({ level }) => (
 export function Gauge({ value, level }) {
   return (
     <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label={`Pontuação de risco ${value} de 100`}>
-      <circle cx="60" cy="60" r="50" fill="none" stroke="#e3e9ee" strokeWidth="11" />
+      <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" strokeWidth="11" />
       <circle cx="60" cy="60" r="50" fill="none" stroke={LEVEL[level].color} strokeWidth="11" pathLength="100"
         strokeDasharray={`${value} 100`} transform="rotate(-90 60 60)" />
       <text x="60" y="66" textAnchor="middle" className="gauge-n">{value}</text>
@@ -32,7 +32,7 @@ export function Donut({ count, total }) {
       <div className="donut">
         <ResponsiveContainer width="100%" height={200}>
           <PieChart>
-            <Pie data={data} dataKey="value" innerRadius={62} outerRadius={90} stroke="#fff" strokeWidth={2} isAnimationActive={false}>
+            <Pie data={data} dataKey="value" innerRadius={62} outerRadius={90} stroke="var(--panel)" strokeWidth={2} isAnimationActive={false}>
               {data.map((d) => <Cell key={d.id} fill={d.color} />)}
             </Pie>
             <Tooltip />
@@ -53,10 +53,10 @@ export function HBars({ data, title, empty, colorOf, labelWidth = 190 }) {
         <ResponsiveContainer width="100%" height={data.length * 30 + 10}>
           <BarChart data={data} layout="vertical" margin={{ left: 0, right: 36 }}>
             <XAxis type="number" hide />
-            <YAxis type="category" dataKey="name" width={labelWidth} tickLine={false} axisLine={{ stroke: '#c5ced6' }} tick={{ fontSize: 12, fill: '#43525f' }} interval={0}
+            <YAxis type="category" dataKey="name" width={labelWidth} tickLine={false} axisLine={{ stroke: 'var(--line)' }} tick={{ fontSize: 12, fill: 'var(--muted)' }} interval={0}
               tickFormatter={(v) => (v.length > labelWidth / 6.5 ? `…${v.slice(1 - Math.floor(labelWidth / 6.5))}` : v)} />
-            <Tooltip cursor={{ fill: '#eef1f4' }} formatter={(v) => [v, 'Total']} />
-            <Bar dataKey="value" barSize={14} radius={[0, 4, 4, 0]} isAnimationActive={false} label={{ position: 'right', fontSize: 12, fill: '#14202b' }}>
+            <Tooltip cursor={{ fill: 'var(--tint)' }} formatter={(v) => [v, 'Total']} />
+            <Bar dataKey="value" barSize={14} radius={[0, 4, 4, 0]} isAnimationActive={false} label={{ position: 'right', fontSize: 12, fill: 'var(--ink)' }}>
               {data.map((d) => <Cell key={d.name} fill={colorOf?.(d) ?? '#2a78d6'} />)}
             </Bar>
           </BarChart>

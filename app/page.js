@@ -13,6 +13,7 @@ import Audit from './views/audit';
 import Block from './views/block';
 import Intel from './views/intel';
 import PCAPdroid from './views/pcapdroid';
+import Relatorio from './views/relatorio';
 import { api, download } from './client';
 import { score } from '../lib/score';
 
@@ -27,12 +28,30 @@ const STATE_HELP = {
 const STABLE_MS = 5000;
 const MAX_SCAN_RETRY = 3;
 const NAV = [
-  ['Monitorar', ['Painel', 'Aplicativos', 'Conexão USB']],
+  ['Monitorar', ['Painel', 'Aplicativos', 'Conexão USB', 'Relatórios']],
   ['Investigar', ['Caçada ao vivo', 'PCAPdroid', 'Infraestrutura', 'Linha do tempo', 'Laboratório', 'Inteligência']],
   ['Proteger', ['Auditoria', 'Bloqueio', 'Quarentena']],
 ];
+const TABS = NAV.flatMap(([, items]) => items);
 // telas que fazem sentido sem verificação
 const FREE = new Set(['Conexão USB', 'Laboratório', 'Inteligência', 'Quarentena', 'Caçada ao vivo', 'PCAPdroid', 'Auditoria', 'Bloqueio']);
+
+// Ícones das seções (traço de 16px, acompanham a cor do texto)
+const ICONS = {
+  'Painel': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3"><rect x="2" y="2" width="5.5" height="5.5" rx="1" /><rect x="9" y="2" width="5" height="5.5" rx="1" /><rect x="2" y="9" width="5.5" height="5" rx="1" /><rect x="9" y="9" width="5" height="5" rx="1" /></svg>,
+  'Aplicativos': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"><path d="M8 1.6 14 5v6L8 14.4 2 11V5z" /><path d="M2 5l6 3.4L14 5M8 8.4v6" /></svg>,
+  'Conexão USB': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><path d="M6 1.6v4M10 1.6v4M4 5.6h8v1.9a4 4 0 0 1-4 4 4 4 0 0 1-4-4z" /><path d="M8 11.5v3" /></svg>,
+  'Relatórios': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 1.6h5l3 3v9.8H4z" /><path d="M9 1.6v3h3M6 8h4M6 11h4" /></svg>,
+  'Caçada ao vivo': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><circle cx="8" cy="8" r="6" /><circle cx="8" cy="8" r="2.4" /><path d="M8 8l4.2-4.2" /></svg>,
+  'PCAPdroid': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M1.4 8h2l1.5-4.2 2 8.4 2-6 1.5 3.6 1.5-1.8h2.6" /></svg>,
+  'Infraestrutura': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3"><circle cx="8" cy="3" r="1.8" /><circle cx="3" cy="13" r="1.8" /><circle cx="13" cy="13" r="1.8" /><path d="M8 4.8v3M8 7.8 4 11.3M8 7.8l4 3.5" /></svg>,
+  'Linha do tempo': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><circle cx="8" cy="8" r="6" /><path d="M8 4.4V8l2.6 1.8" /></svg>,
+  'Laboratório': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M6.4 1.6v4L2.4 12a1.6 1.6 0 0 0 1.4 2.4h8.4A1.6 1.6 0 0 0 13.6 12L9.6 5.6v-4M5.4 1.6h5.2M4 10.2h8" /></svg>,
+  'Inteligência': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><path d="M8 2a3 3 0 0 0-3 3v.4A2.6 2.6 0 0 0 3.5 8 2.6 2.6 0 0 0 5 10.6V11a3 3 0 0 0 6 0v-.4A2.6 2.6 0 0 0 12.5 8 2.6 2.6 0 0 0 11 5.4V5a3 3 0 0 0-3-3z" /><path d="M8 2v9.4" /></svg>,
+  'Auditoria': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2.6H4.6a1 1 0 0 0-1 1v9.8a1 1 0 0 0 1 1h6.8a1 1 0 0 0 1-1V3.6a1 1 0 0 0-1-1H10" /><rect x="6" y="1.2" width="4" height="2.8" rx=".8" /><path d="M5.6 8.2 7.3 10l3.2-3.4" /></svg>,
+  'Bloqueio': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M8 1.5 13.4 3.5v4c0 3.2-2.2 5.4-5.4 6.5-3.2-1.1-5.4-3.3-5.4-6.5v-4z" /><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" /></svg>,
+  'Quarentena': <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><rect x="1.8" y="2.8" width="12.4" height="3.4" rx=".9" /><path d="M3 6.2v6.2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6.2M6.4 9.2h3.2" /></svg>,
+};
 
 // Reaplica a pontuação quando a análise do APK traz novos achados
 function rescore(app, extra) {
@@ -47,7 +66,11 @@ export default function Page() {
   const [serial, setSerial] = useState('');
   const [data, setData] = useState(null);
   const [reports, setReports] = useState({});
-  const [tab, setTab] = useState('Painel');
+  const [tab, setTabState] = useState('Painel');
+  const setTab = useCallback((t) => { setTabState(t); try { localStorage.setItem('ds-tab', t); } catch { /* modo privado */ } }, []);
+  const [theme, setTheme] = useState('auto');
+  const [about, setAbout] = useState(null);
+  const aboutRef = useRef(null);
   const [selected, setSelected] = useState(null);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
@@ -62,6 +85,53 @@ export default function Page() {
     try { setVault((await api('/api/quarantine')).items); } catch (e) { setError(e.message); }
   }, []);
   useEffect(() => { loadVault(); }, [loadVault]);
+
+  // Restaura a última tela usada e o tema escolhido
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('ds-tab');
+      if (saved && TABS.includes(saved)) setTabState(saved);
+      setTheme(localStorage.getItem('ds-theme') || 'auto');
+    } catch { /* modo privado: segue o padrão */ }
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => { document.documentElement.dataset.theme = theme === 'auto' ? (mq.matches ? 'dark' : 'light') : theme; };
+    apply();
+    if (theme !== 'auto') return;
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, [theme]);
+
+  const cycleTheme = () => {
+    const order = ['light', 'dark', 'auto'];
+    const next = order[(order.indexOf(theme) + 1) % order.length];
+    setTheme(next);
+    try { localStorage.setItem('ds-theme', next); } catch { /* modo privado */ }
+  };
+
+  useEffect(() => {
+    api('/api/about').then(setAbout).catch(() => { /* a tela funciona sem a versão */ });
+  }, []);
+
+  // Atalhos: Alt+1..9 troca de seção, Ctrl+K foca a busca de apps
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        const n = Number(e.key);
+        if (n >= 1 && n <= 9 && TABS[n - 1]) { e.preventDefault(); setTab(TABS[n - 1]); }
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setTab('Aplicativos');
+        setTimeout(() => window.dispatchEvent(new Event('ds:focus-search')), 60);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [setTab]);
 
   const run = async (label, fn) => {
     setBusy(label); setError('');
@@ -240,6 +310,7 @@ export default function Page() {
   };
 
   const exportReport = () => download(`droidsentry-${data.device.model}-${data.at.slice(0, 10)}.json`, JSON.stringify({ ...data, auditoria: audits, apkReports: reports }, null, 2));
+  void exportReport; // o relatório completo é exportado pela aba Relatórios
 
   const apps = data?.apps ?? [];
   const timeline = buildTimeline(data, imported);
@@ -271,10 +342,25 @@ export default function Page() {
         <h1><svg viewBox="0 0 64 72" width="18" height="20" aria-hidden="true"><path d="M32 2 60 12v22c0 18-12 30-28 36C16 64 4 52 4 34V12Z" fill="#2fd3c0" /></svg>DroidSentry</h1>
         <nav aria-label="Seções">{NAV.map(([group, items]) => <div key={group}>
           <h2>{group}</h2>
-          {items.map((t) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}>
-            {t}{t === 'Quarentena' && vault.length > 0 ? <em>{vault.length}</em> : t === 'Aplicativos' && suspicious.length > 0 ? <em>{suspicious.length}</em> : null}
+          {items.map((t) => <button key={t} aria-current={tab === t ? 'page' : undefined} title={t} onClick={() => setTab(t)}>
+            {ICONS[t]}<span>{t}</span>{t === 'Quarentena' && vault.length > 0 ? <em>{vault.length}</em> : t === 'Aplicativos' && suspicious.length > 0 ? <em>{suspicious.length}</em> : null}
           </button>)}
         </div>)}</nav>
+        <div className="side-foot">
+          <div className="row">
+            <button onClick={cycleTheme} title="Alternar tema (claro, escuro, automático)" aria-label="Alternar tema">
+              {theme === 'light' ? <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><circle cx="8" cy="8" r="3.2" /><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1" /></svg>
+                : theme === 'dark' ? <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"><path d="M13.4 9.6A5.8 5.8 0 0 1 6.4 2.6a5.9 5.9 0 1 0 7 7z" /></svg>
+                  : <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3"><circle cx="8" cy="8" r="6" /><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor" /></svg>}
+              {theme === 'light' ? 'Claro' : theme === 'dark' ? 'Escuro' : 'Automático'}
+            </button>
+            <button onClick={() => aboutRef.current?.showModal()} title="Sobre o DroidSentry e atalhos">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><circle cx="8" cy="8" r="6.2" /><path d="M8 7.2v4M8 4.8h.01" /></svg>
+              Sobre
+            </button>
+          </div>
+          <span className="ver">versão {about?.versao ?? '—'}</span>
+        </div>
       </aside>
 
       <header className="toolbar">
@@ -286,7 +372,7 @@ export default function Page() {
           </button>)}
         </div>
         <div className="actions">
-          {data && <button onClick={exportReport}>Exportar relatório</button>}
+          {data && <button onClick={() => setTab('Relatórios')}>Exportar relatório</button>}
           {data && <button disabled={!!busy || !connected} onClick={() => analyzeMany(apps)}>Analisar todos os APKs</button>}
           <button className="primary" disabled={!connected || !!busy} onClick={scan}>{data ? 'Verificar de novo' : 'Verificar aparelho'}</button>
           {scanRetry > 0 && <span className="muted">Tentativa {scanRetry}/{MAX_SCAN_RETRY}</span>}
@@ -316,6 +402,7 @@ export default function Page() {
         {tab === 'Inteligência' && <Intel reports={reports} onChanged={rescan} />}
         {tab === 'Auditoria' && <Audit serial={serial} connected={connected} result={audits} onResult={setAudits} />}
         {tab === 'Bloqueio' && <Block serial={serial} connected={connected} apps={apps} busy={busy} onAction={act} onOpen={open} />}
+        {data && tab === 'Relatórios' && <Relatorio data={data} audits={audits} reports={reports} timeline={timeline} />}
 
         {tab === 'Quarentena' && <section className="panel scroll">
           <h3>Apps removidos</h3>
@@ -340,6 +427,34 @@ export default function Page() {
         <span>{data ? status.title : 'Sem verificação'}</span>
         {data && <i className="dot" style={{ background: LEVEL[status.level].color }}>{LEVEL[status.level].icon}</i>}
       </footer>
+
+      <dialog className="modal" ref={aboutRef} aria-label="Sobre o DroidSentry">
+        <div className="modal-body">
+          <header>
+            <svg viewBox="0 0 64 72" width="30" height="34" aria-hidden="true"><path d="M32 2 60 12v22c0 18-12 30-28 36C16 64 4 52 4 34V12Z" fill="#2fd3c0" /></svg>
+            <div className="grow">
+              <h3>DroidSentry {about?.versao ?? ''}</h3>
+              <p className="lead">{about?.descricao ?? 'Análise de aparelhos Android via USB.'}</p>
+            </div>
+          </header>
+
+          <h4>Atalhos de teclado</h4>
+          <dl className="kbd">
+            <dt><kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>9</kbd></dt><dd>Ir direto para uma seção</dd>
+            <dt><kbd>Ctrl</kbd> + <kbd>K</kbd></dt><dd>Focar a busca de aplicativos</dd>
+            <dt><kbd>Esc</kbd></dt><dd>Fechar o painel de detalhes do app</dd>
+          </dl>
+
+          <h4>Dados e privacidade</h4>
+          <p className="muted">Nenhum dado do celular sai do seu PC. A telemetria é opcional e só é enviada com
+            <code> DROIDSENTRY_TELEMETRY=1</code> no ambiente. A chave de cifragem da quarentena fica somente neste computador.</p>
+          <p className="muted">Use apenas em aparelhos seus ou com autorização explícita e documentada do dono. Remover um aplicativo é irreversível no aparelho — a cópia fica na quarentena.</p>
+          {about?.dados && <p className="mono" style={{ marginTop: 8 }}>dados: {about.dados}</p>}
+        </div>
+        <footer>
+          <button onClick={() => aboutRef.current?.close()}>Fechar</button>
+        </footer>
+      </dialog>
       {app && <Drawer app={app} history={timeline.filter((e) => e.pkg === app.pkg)} onEvidence={() => evidence(app)} report={report} signals={data.signals} busy={busy} error={error} vt={vt} onVirusTotal={virusTotal}
         onLab={() => { setLabKey(app.pkg); setTab('Laboratório'); setSelected(null); }}
         onClose={() => setSelected(null)} onAnalyze={() => analyzeMany([app])} onAction={(id, label) => act(app, id, label)} />}
